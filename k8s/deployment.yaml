@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloudforge-user
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cloudforge-user
+  template:
+    metadata:
+      labels:
+        app: cloudforge-user
+    spec:
+      containers:
+      - name: cloudforge-user
+        image: anirudhdwivedi/cloudforge-user:v1
+        ports:
+        - containerPort: 3000
